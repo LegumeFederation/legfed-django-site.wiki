@@ -1,1 +1,39 @@
-Content management instructions go here.
+The [Legume Federation](http://legumefederation.lis.ncgr.org) site displays structured content through a [Django](https://www.djangoproject.com) [CMS](https://www.django-cms.org) interface. As a content manager with administrative access, you will enter information through a convenient form rather than directly editing HTML pages.
+
+### How do I add a Species icon?
+1. Obtain an image file for your species, for example by downloading a public domain image from [Wikipedia](https://en.wikipedia.org/wiki/Main_Page). So far, we have observed the filename convention _Genus_species.jpg_, but this is not strictly necessary.
+2. On the [Site Administration](http://legumefederation.lis.ncgr.org/admin/) page, scroll down to FILER and click on **Folders**.
+3. Click the **species icons** folder.
+4. Check that no icon already exists for your species. Click the **Upload Files** button. Select and upload your image file.
+
+### How do I add a Species?
+1. On the [Site Administration](http://legumefederation.lis.ncgr.org/admin/) page, scroll down to SPECIES MANAGER and click on **Species**.
+2. Check that your species does not already exist. Click the ADD SPECIES button.
+3. Enter its genus, species, and common name(s).
+4. If desired, override its default abbreviation (_Gensp_).
+5. Click the **Choose File** button to add its icon.
+6. Finally, click SAVE.
+
+### How do I add an Organization?
+1. On the [Site Administration](http://legumefederation.lis.ncgr.org/admin/) page, scroll down to RESOURCE MANAGER and click on **Organizations**.
+2. Check that your organization does not already exist. Click the ADD ORGANIZATION button.
+3. Enter its name.
+4. Finally, click SAVE.
+
+### How do I add a Resource?
+Resources include links to Data Downloads, Tours (of a resource-providing site), and general information about legume species.
+1. On the [Site Administration](http://legumefederation.lis.ncgr.org/admin/) page, scroll down to RESOURCE MANAGER and click on **Resources**.
+2. Check that your resource does not already exist. Click the ADD RESOURCE button.
+3. From the list of existing organizations, select the one that provides this resource.
+4. Holding down the Control or Command key, select all species associated with this resource. (Some resources, like Tours, have no associated species.)
+5. Leave the Text field blank to label this resource by its organization's name. To override this, enter a different name.
+6. Enter the URL of the resource.
+7. Specify whether this resource links to a Data Download and/or a Tour. For Tours, you may enter a hint for locating the Tour on the site (like 'Scroll halfway down and click the Tour button').
+8. Finally, click SAVE.
+
+### How do I add an Announcement?
+1. On the [Site Administration](http://legumefederation.lis.ncgr.org/admin/) page, scroll down to ANNOUNCEMENTS and click on **Announcements**.
+2. Check that your announcement does not already exist. Click the ADD ANNOUNCEMENT button.
+3. Enter the event's description (such as conference title), URL, and location.
+4. Enter its start and end dates.
+5. Finally, click SAVE.
