@@ -1,1 +1,1 @@
-Django and Django-CMS arcana go here.
+The [Legume Federation](http://legumefederation.lis.ncgr.org) site displays structured content through a Django CMS interface, allowing content managers to enter information through a convenient form rather than directly editing HTML pages. These developer notes describe how to build [Django](https://www.djangoproject.com) apps and [Django CMS](https://www.django-cms.org) plugins, and explain some specific details of our code.
