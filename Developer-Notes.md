@@ -42,7 +42,7 @@ and add your [Django template code](https://docs.djangoproject.com/en/1.11/ref/t
 ### Announcements app
 
 ## Building a Django CMS plugin
-While it is possible to handle content management through apps, in practice their directory structure can make it tricky to link to the correct page. For example, we would like the **DATA STORE** page to display our **Data Downloads** view. However, the latter is part of the **resource_mgr** app, and expects to be displayed at **&lt;your_URL&gt;/resource_mgr/data** . As the page slug (the part following **&lt;your_URL&gt;/**) may not contain special characters like the forward slash, a better solution is to embed the content in a CMS plugin and add this to the **Data Store** page.
+While it is possible to handle content management through apps, in practice their directory structure can make it tricky to link to the correct page. For example, we would like the **DATA STORE** page to display our **Data Downloads** view. However, the latter is part of the **Resource Manager** app, and expects to be displayed at **&lt;your_URL&gt;/resource_mgr/data** . As the page slug (the part following **&lt;your_URL&gt;/**) may not contain special characters like the forward slash, a better solution is to embed the content in a CMS plugin and add this to the **DATA STORE** page.
 
 Creating a plugin is similar to creating an app, in fact a plugin is a special kind of app. The following process is based on the [Django CMS integration](http://docs.django-cms.org/en/latest/introduction/integrating_applications.html) and [Plugin development](http://docs.django-cms.org/en/latest/introduction/plugins.html) tutorials, so read these first.
 
@@ -73,7 +73,7 @@ Now you should be able to drop your **Tools** template into the **TOOLS** page.
 ### Placing common content in a shared template
 Earlier we mentioned that the plugin template code (tools_cms_integration/templates/tools_cms_integration/tools_plugin.html) will likely duplicate that in the app template code (tools/templates/tools/index.html), as they share the same content. To avoid duplication, we can move the common code into a separate template.
 
-Suppose the common code is an unordered list of **Tools**. We can paste it into a new template (say tools/templates/tools/list.html), then replace it with the line
+Suppose the common code is an unordered list of **Tools**. We paste it into a new template (say tools/templates/tools/list.html), then replace it with the line
 > {% include 'tools/list.html' %}
 
 in each of the original templates.
