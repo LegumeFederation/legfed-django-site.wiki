@@ -58,7 +58,7 @@ and add the code to wrap your **ToolPluginModel** in a **ToolPluginPublisher**. 
 
 4. Finally, create its template
 > mkdir -p tools_cms_integration/templates/tools_cms_integration
-<br>vi -p tools_cms_integration/templates/tools_cms_integration/tools_plugin.html
+<br>vi tools_cms_integration/templates/tools_cms_integration/tools_plugin.html
 
 As this is meant to display the same content as tools/templates/tools/index.html, its code should be similar but not identical. The app template includes content blocks that allow it to serve as a standalone page, while the plugin template is meant to be contained in a page. Later, we will describe how to share the common code without duplicating it.
 
