@@ -33,35 +33,40 @@ Now you should be able to create instances of your model at **&lt;your_URL&gt;/a
 > mkdir -p tools/templates/tools
 <br>vi tools/templates/tools/index.html
 
-and add your [Django template code](https://docs.djangoproject.com/en/1.11/ref/templates/) there. This displays (as HTML) the objects passed by your _index_ view, at **&lt;your_URL&gt;/tools** .
+and add your [Django template code](https://docs.djangoproject.com/en/1.11/ref/templates/) there. This displays (as HTML) the objects passed by your index view, at **&lt;your_URL&gt;/tools** .
 
 ## Our apps
 
 A Resource may contain multiple Species, and the Species view lists associated Resources. Therefore, note that the Resource Manager and Species Manager depend on each other.
 
 ### Species Manager app
+**species_mgr/**
 - **apps.py**: Define verbose_name to display on the admin page as **Species Manager** instead of **species_mgr**.
 
 - **models.py**:
   1. verbose_name_plural prevents the admin page from prompting users to edit **Speciess**.
   2. get_abbreviation() uses the **abbreviation** field if entered, otherwise it constructs the 'Gensp' text.
-  3. **icon** lets the user choose from existing Filer images
+  3. **icon** is a FilerImageField, which lets the user choose from existing species icons.
 
-- **templates/species_mgr/templates/**
+- **views.py**: The object sent to the template is a zipped table with Species objects in column 0 and their associated Resources in column 1.
+
+- **templates/species_mgr/**
   - **index.html**: Standalone Species page (not normally visible).
-  - **species-table.html**: Shared template defining the HTML table of Species and their associated Resources. Uses 'regroup' to group resources by Organization, in order to display them on the same line.
+  - **species-table.html**: Shared template defining the HTML table of Species and their associated Resources. The second column displays the species name and an unordered list of its Resources, grouped by Organization using the 'regroup' template (&sect;6.20.2, pp. 1339-1341) so as to appear on a single line. The first column contains the species icon, cropped to 100 &times; 100 pixels and either top-aligned (with a long Resource list) or centered vertically (with a short one).
 
 ### Resource Manager app
+**resource_mgr/**
 - **apps.py**: Define verbose_name to display on the admin page as **Resource Manager** instead of **resource_mgr**.
 
 - **models.py**:
+  - The Organization model is straightforward.
   - A Resource has a unique Organization and multiple Species (but possibly none).
   - Resources must be ordered first by **org**, in order to group them by organization in the Species template.
   - get_text() returns **text** if entered, otherwise it uses the Organization name.
   - clean() erases **tour_hints** if the Resource is not a tour.
   - \_\_str\_\_() appends to get_text() the list of species abbreviations and/or whether the Resource is a data download or tour. This gives each Resource a unique identification string on the admin page.
 
-- **templates/resource_mgr/templates/**
+- **templates/resource_mgr/**
   - **index.html**: For completeness, this just posts a message that there is no page that displays a list of all Resources, instead different types of Resources appear on different pages.
   - **data.html**: Standalone Data Store page, not normally visible.
   - **data-downloads.html**: Shared template with an unordered list of Data Downloads.
@@ -69,13 +74,14 @@ A Resource may contain multiple Species, and the Species view lists associated R
   - **tours-list.html**: Shared template with an unordered list of Tours.
 
 ### Announcements app
+**announcements/**
 - **models.py**: clean() throws a ValidationError if start_date > end_date.
 
 - **views.py**: The queries compare to today's date to return lists of upcoming and past Announcements.
 
-- **templates/announcements/templates/**
+- **templates/announcements/**
   - **index.html**: Standalone Announcements page, not normally visible.
-  - **list.html**: Shared template with an unordered list of upcoming Announcements and a link to the Past Meetings page. The text depends on each Announcement's date range, for example it avoids duplicating the month name if the event takes place within a calendar month.
+  - **list.html**: Shared template with an unordered list of upcoming Announcements and a link to the Past Meetings page. The text depends on each Announcement's date range, to avoid repeating a common date, month, or year.
   - **past.html**: Standalone Past Meetings page. Its format is similar to that of list.html, but in reverse order to display more recent meetings on top.
 
 ## Building a Django CMS plugin
@@ -117,16 +123,20 @@ in each of the original templates.
 
 ## Our plugins
 
-For each plugin, **models.py** duplicates a query, and **cms_plugins.py** duplicates a list of objects, from the corresponding app's **views.py**. Can we deduplicate the code?
+For each plugin, **models.py** duplicates a query, and **cms_plugins.py** duplicates a list of objects, from the corresponding app's **views.py**. &rarr; Deduplicate the code, if possible.
 
 ### Announcements plugin
-Uses the **list** shared template from the Announcements app.
+**announcements_cms_integration/**
+- **templates/announcements_cms_integration/announcement_plugin.html**: Uses the **list** shared template from the Announcements app.
 
 ### Species plugin
-Uses the **species-table** shared template from the Species Manager app.
+**species_cms_integration/**
+- **templates/species_cms_integration/species_plugin.html**: Uses the **species-table** shared template from the Species Manager app.
 
 ### Data Downloads plugin
-Uses the **data-downloads** shared template from the Resource Manager app.
+**resources_cms_integration/**
+- **templates/resources_cms_integration/data_downloads_plugin.html**: Uses the **data-downloads** shared template from the Resource Manager app.
 
 ### Tours plugin
-Uses the **tours-list** shared template from the Resource Manager app.
+**resources_cms_integration/**
+- **templates/resources_cms_integration/tours_plugin.html**: Uses the **tours-list** shared template from the Resource Manager app.
