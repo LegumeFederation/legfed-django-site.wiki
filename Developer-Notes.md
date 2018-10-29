@@ -35,11 +35,48 @@ Now you should be able to create instances of your model at **&lt;your_URL&gt;/a
 
 and add your [Django template code](https://docs.djangoproject.com/en/1.11/ref/templates/) there. This displays (as HTML) the objects passed by your _index_ view, at **&lt;your_URL&gt;/tools** .
 
+## Our apps
+
+A Resource may contain multiple Species, and the Species view lists associated Resources. Therefore, note that the Resource Manager and Species Manager depend on each other.
+
 ### Species Manager app
+- **apps.py**: Define verbose_name to display on the admin page as **Species Manager** instead of **species_mgr**.
+
+- **models.py**:
+  1. verbose_name_plural prevents the admin page from prompting users to edit **Speciess**.
+  2. get_abbreviation() uses the **abbreviation** field if entered, otherwise it constructs the 'Gensp' text.
+  3. **icon** lets the user choose from existing Filer images
+
+- **templates/species_mgr/templates/**
+  - **index.html**: Standalone Species page (not normally visible).
+  - **species-table.html**: Shared template defining the HTML table of Species and their associated Resources. Uses 'regroup' to group resources by Organization, in order to display them on the same line.
 
 ### Resource Manager app
+- **apps.py**: Define verbose_name to display on the admin page as **Resource Manager** instead of **resource_mgr**.
+
+- **models.py**:
+  - A Resource has a unique Organization and multiple Species (but possibly none).
+  - Resources must be ordered first by **org**, in order to group them by organization in the Species template.
+  - get_text() returns **text** if entered, otherwise it uses the Organization name.
+  - clean() erases **tour_hints** if the Resource is not a tour.
+  - \_\_str\_\_() appends to get_text() the list of species abbreviations and/or whether the Resource is a data download or tour. This gives each Resource a unique identification string on the admin page.
+
+- **templates/resource_mgr/templates/**
+  - **index.html**: For completeness, this just posts a message that there is no page that displays a list of all Resources, instead different types of Resources appear on different pages.
+  - **data.html**: Standalone Data Store page, not normally visible.
+  - **data-downloads.html**: Shared template with an unordered list of Data Downloads.
+  - **tours.html**: Standalone Tours page, not normally visible.
+  - **tours-list.html**: Shared template with an unordered list of Tours.
 
 ### Announcements app
+- **models.py**: clean() throws a ValidationError if start_date > end_date.
+
+- **views.py**: The queries compare to today's date to return lists of upcoming and past Announcements.
+
+- **templates/announcements/templates/**
+  - **index.html**: Standalone Announcements page, not normally visible.
+  - **list.html**: Shared template with an unordered list of upcoming Announcements and a link to the Past Meetings page. The text depends on each Announcement's date range, for example it avoids duplicating the month name if the event takes place within a calendar month.
+  - **past.html**: Standalone Past Meetings page. Its format is similar to that of list.html, but in reverse order to display more recent meetings on top.
 
 ## Building a Django CMS plugin
 While it is possible to handle content management through apps, in practice their directory structure can make it tricky to link to the correct page. For example, we would like the **DATA STORE** page to display our **Data Downloads** view. However, the latter is part of the **Resource Manager** app, and expects to be displayed at **&lt;your_URL&gt;/resource_mgr/data** . As the page slug (the part following **&lt;your_URL&gt;/**) may not contain special characters like the forward slash, a better solution is to embed the content in a CMS plugin and add this to the **DATA STORE** page.
@@ -78,10 +115,18 @@ Suppose the common code is an unordered list of **Tools**. We paste it into a ne
 
 in each of the original templates.
 
+## Our plugins
+
+For each plugin, **models.py** duplicates a query, and **cms_plugins.py** duplicates a list of objects, from the corresponding app's **views.py**. Can we deduplicate the code?
+
 ### Announcements plugin
+Uses the **list** shared template from the Announcements app.
 
 ### Species plugin
+Uses the **species-table** shared template from the Species Manager app.
 
 ### Data Downloads plugin
+Uses the **data-downloads** shared template from the Resource Manager app.
 
 ### Tours plugin
+Uses the **tours-list** shared template from the Resource Manager app.
