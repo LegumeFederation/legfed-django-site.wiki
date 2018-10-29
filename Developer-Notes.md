@@ -59,12 +59,12 @@ A Resource may contain multiple Species, and the Species view lists associated R
 - **apps.py**: Defines verbose_name to display on the admin page as **Resource Manager** instead of **resource_mgr**.
 
 - **models.py**:
-  - The Organization model is straightforward.
-  - A Resource has a unique Organization and multiple Species (but possibly none).
-  - Resources must be ordered first by **org**, in order to group them by organization in the Species template.
-  - get_text() returns **text** if entered, otherwise it uses the Organization name.
-  - clean() erases **tour_hints** if the Resource is not a tour.
-  - \_\_str\_\_() appends to get_text() the list of species abbreviations and/or whether the Resource is a data download or tour. This gives each Resource a unique identification string on the admin page.
+  1. The Organization model is straightforward.
+  2. A Resource has a unique Organization and multiple Species (but possibly none).
+  3. Resources must be ordered first by **org**, in order to group them by organization in the Species template.
+  4. get_text() returns **text** if entered, otherwise it uses the Organization name.
+  5. clean() erases **tour_hints** if the Resource is not a tour.
+  6. \_\_str\_\_() appends to get_text() the list of species abbreviations and/or whether the Resource is a data download or tour. This gives each Resource a unique identification string on the admin page.
 
 - **templates/resource_mgr/**
   - **index.html**: For completeness, this just posts a message that there is no page that displays a list of all Resources, instead different types of Resources appear on different pages.
