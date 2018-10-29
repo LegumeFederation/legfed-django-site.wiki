@@ -41,7 +41,7 @@ A Resource may contain multiple Species, and the Species view lists associated R
 
 ### Species Manager app
 **species_mgr/**
-- **apps.py**: Define verbose_name to display on the admin page as **Species Manager** instead of **species_mgr**.
+- **apps.py**: Defines verbose_name to display on the admin page as **Species Manager** instead of **species_mgr**.
 
 - **models.py**:
   1. verbose_name_plural prevents the admin page from prompting users to edit **Speciess**.
@@ -56,7 +56,7 @@ A Resource may contain multiple Species, and the Species view lists associated R
 
 ### Resource Manager app
 **resource_mgr/**
-- **apps.py**: Define verbose_name to display on the admin page as **Resource Manager** instead of **resource_mgr**.
+- **apps.py**: Defines verbose_name to display on the admin page as **Resource Manager** instead of **resource_mgr**.
 
 - **models.py**:
   - The Organization model is straightforward.
