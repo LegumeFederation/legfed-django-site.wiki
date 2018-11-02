@@ -13,7 +13,7 @@ This creates the **tools** subdirectory, including minimal skeletons of the file
 
 2. Create a view (&sect;2.3.4) by modifying tools/views.py, tools/urls.py, and legfedsite/urls.py
 
-At this point, you should see the message text from tools/views.py at **&lt;your_URL&gt;/tools** .
+At this point, you should see the message text from tools/views.py at **\<your_URL\>/tools** .
 
 3. Create a model (&sect;2.4.2) in tools/models.py. For example, define a **Tool** class.
 
@@ -27,13 +27,13 @@ This updates the model in your database.
 
 6. Register the app (&sect;2.4.5) in tools/admin.py
 
-Now you should be able to create instances of your model at **&lt;your_URL&gt;/admin**, under **Tools**.
+Now you should be able to create instances of your model at **\<your_URL\>/admin**, under **Tools**.
 
 7. Create a template for your app's view,
 > mkdir -p tools/templates/tools
 <br>vi tools/templates/tools/index.html
 
-and add your [Django template code](https://docs.djangoproject.com/en/1.11/ref/templates/) there. This displays (as HTML) the objects passed by your index view, at **&lt;your_URL&gt;/tools** .
+and add your [Django template code](https://docs.djangoproject.com/en/1.11/ref/templates/) there. This displays (as HTML) the objects passed by your index view, at **\<your_URL\>/tools** .
 
 ## Our apps
 
@@ -59,11 +59,11 @@ A Resource may contain multiple Species, and the Species view lists associated R
 - **apps.py**: Defines verbose_name to display on the admin page as **Resource Manager** instead of **resource_mgr**.
 
 - **models.py**:
-  1. The Organization model is straightforward.
+  1. An Organization has a name, and optionally a URL, contact e-mail, and icon (for its logo). For now, these are CharFields, though Django does provide a URLField and EmailField that automatically validate the content. Note that using a CharField allows quasi-obfuscated e-mail addresses like **\<user\> AT \<organization\> DOT org**.
   2. A Resource has a unique Organization and multiple Species (but possibly none).
   3. Resources must be ordered first by **org**, in order to group them by organization in the Species template.
   4. get_text() returns **text** if entered, otherwise it uses the Organization name.
-  5. clean() erases **tour_hints** if the Resource is not a tour.
+  5. For now, clean() erases **hints** if the Resource is not a tour. We may change this to allow all Resources to use the **hints** field.
   6. \_\_str\_\_() appends to get_text() the list of species abbreviations and/or whether the Resource is a data download or tour. This gives each Resource a unique identification string on the admin page.
 
 - **templates/resource_mgr/**
@@ -85,7 +85,7 @@ A Resource may contain multiple Species, and the Species view lists associated R
   - **past.html**: Standalone Past Meetings page. Its format is similar to that of list.html, but in reverse order to display more recent meetings on top.
 
 ## Building a Django CMS plugin
-While it is possible to handle content management through apps, in practice their directory structure can make it tricky to link to the correct page. For example, we would like the **DATA STORE** page to display our **Data Downloads** view. However, the latter is part of the **Resource Manager** app, and expects to be displayed at **&lt;your_URL&gt;/resource_mgr/data** . As the page slug (the part following **&lt;your_URL&gt;/**) may not contain special characters like the forward slash, a better solution is to embed the content in a CMS plugin and add this to the **DATA STORE** page.
+While it is possible to handle content management through apps, in practice their directory structure can make it tricky to link to the correct page. For example, we would like the **DATA STORE** page to display our **Data Downloads** view. However, the latter is part of the **Resource Manager** app, and expects to be displayed at **\<your_URL\>/resource_mgr/data** . As the page slug (the part following **\<your_URL\>/**) may not contain special characters like the forward slash, a better solution is to embed the content in a CMS plugin and add this to the **DATA STORE** page.
 
 Creating a plugin is similar to creating an app, in fact a plugin is a special kind of app. The following process is based on the [Django CMS integration](http://docs.django-cms.org/en/latest/introduction/integrating_applications.html) and [Plugin development](http://docs.django-cms.org/en/latest/introduction/plugins.html) tutorials, so read these first.
 
