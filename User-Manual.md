@@ -18,7 +18,8 @@ The [Legume Federation](http://legumefederation.lis.ncgr.org) site displays stru
 1. On the [Site Administration](http://legumefederation.lis.ncgr.org/admin/) page, scroll down to RESOURCE MANAGER and click on **Organizations**.
 2. Check that your organization does not already exist. Click the ADD ORGANIZATION button.
 3. Enter its name.
-4. Finally, click SAVE.
+4. Optionally add a URL, contact e-mail, and icon (similar to the instructions above for species icons, except these are under **Organization icons**).
+5. Finally, click SAVE.
 
 ### How do I add a Resource?
 Resources include links to Data Downloads, Tours (of a resource-providing site), and general information about legume species.
@@ -29,6 +30,7 @@ Resources include links to Data Downloads, Tours (of a resource-providing site),
 5. Leave the Text field blank to label this resource by its organization's name. To override this, enter a different name.
 6. Enter the URL of the resource.
 7. Specify whether this resource links to a Data Download and/or a Tour. For Tours, you may enter a hint for locating the Tour on the site (like 'Scroll halfway down and click the Tour button').
+(Hints currently apply only to Tours, but this may change.)
 8. Finally, click SAVE.
 
 ### How do I add an Announcement?
