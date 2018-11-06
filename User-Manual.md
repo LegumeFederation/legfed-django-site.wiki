@@ -22,16 +22,25 @@ The [Legume Federation](http://legumefederation.lis.ncgr.org) site displays stru
 5. Finally, click SAVE.
 
 ### How do I add a Resource?
-Resources include links to Data Downloads, Tours (of a resource-providing site), and general information about legume species.
 1. On the [Site Administration](http://legumefederation.lis.ncgr.org/admin/) page, scroll down to RESOURCE MANAGER and click on **Resources**.
 2. Check that your resource does not already exist. Click the ADD RESOURCE button.
 3. From the list of existing organizations, select the one that provides this resource.
 4. Holding down the Control or Command key, select all species associated with this resource. (Some resources, like Tours, have no associated species.)
 5. Leave the Text field blank to label this resource by its organization's name. To override this, enter a different name.
 6. Enter the URL of the resource.
-7. Specify whether this resource links to a Data Download and/or a Tour. For Tours, you may enter a hint for locating the Tour on the site (like 'Scroll halfway down and click the Tour button').
-(Hints currently apply only to Tours, but this may change.)
+7. Optionally, enter a hint (more information about the resource).
+(Hints are not currently displayed, but this may change.)
 8. Finally, click SAVE.
+
+### How do I add a Data Download or a Tour?
+1. On the [Site Administration](http://legumefederation.lis.ncgr.org/admin/) page, scroll down to RESOURCE MANAGER and click on **Data downloads** or **Tours**.
+2. Check that your resource does not already exist. Click the ADD DATA DOWNLOAD or ADD TOUR button.
+3. From the list of existing organizations, select the one that provides this resource.
+4. Leave the Text field blank to label this resource by its organization's name. To override this, enter a different name.
+5. Enter the URL of the resource.
+6. Optionally, enter a hint (more information about the resource). For Tours, the hint should describe where to find the Tour on the site (like 'Scroll halfway down and click the Tour button').
+(Hints currently apply only to Tours, but this may change.)
+7. Finally, click SAVE.
 
 ### How do I add an Announcement?
 1. On the [Site Administration](http://legumefederation.lis.ncgr.org/admin/) page, scroll down to ANNOUNCEMENTS and click on **Announcements**.
