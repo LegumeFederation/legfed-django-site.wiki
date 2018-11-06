@@ -56,6 +56,8 @@ A Resource may contain multiple Species, and the Species view lists associated R
 
 ### Resource Manager app
 **resource_mgr/**
+- **admin.py**: The DataDownloadAdmin and TourAdmin classes tell Django CMS to hide the Species selector in their user interface.
+
 - **apps.py**: Defines verbose_name to display on the admin page as **Resource Manager** instead of **resource_mgr**.
 
 - **models.py**:
@@ -63,8 +65,8 @@ A Resource may contain multiple Species, and the Species view lists associated R
   2. A Resource has a unique Organization and multiple Species (but possibly none).
   3. Resources must be ordered first by **org**, in order to group them by organization in the Species template.
   4. get_text() returns **text** if entered, otherwise it uses the Organization name.
-  5. For now, clean() erases **hints** if the Resource is not a tour. We may change this to allow all Resources to use the **hints** field.
-  6. \_\_str\_\_() appends to get_text() the list of species abbreviations and/or whether the Resource is a data download or tour. This gives each Resource a unique identification string on the admin page.
+  5. \_\_str\_\_() appends to get_text() the list of species abbreviations. This gives each Resource a unique identification string on the admin page.
+  6. DataDownload and Tour are now subclasses of Resource. Their Species is set to None, and hidden in the user interface.
 
 - **templates/resource_mgr/**
   - **index.html**: For completeness, this just posts a message that there is no page that displays a list of all Resources, instead different types of Resources appear on different pages.
