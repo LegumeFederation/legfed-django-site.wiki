@@ -72,6 +72,7 @@ A Resource may contain multiple Species, and the Species view lists associated R
   - **index.html**: For completeness, this just posts a message that there is no page that displays a list of all Resources, instead different types of Resources appear on different pages.
   - **data.html**: Standalone Data Store page, not normally visible.
   - **data-downloads.html**: Shared template with an unordered list of Data Downloads.
+  - **organizations.html**: Shared template with an unordered list of Organizations.
   - **tours.html**: Standalone Tours page, not normally visible.
   - **tours-list.html**: Shared template with an unordered list of Tours.
 
