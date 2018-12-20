@@ -39,8 +39,17 @@ The [Legume Federation](http://legumefederation.lis.ncgr.org) site displays stru
 4. Leave the Text field blank to label this resource by its organization's name. To override this, enter a different name.
 5. Enter the URL of the resource.
 6. Optionally, enter a hint (more information about the resource). For Tours, the hint should describe where to find the Tour on the site (like 'Scroll halfway down and click the Tour button').
-(Hints currently apply only to Tours, but this may change.)
 7. Finally, click SAVE.
+
+### How do I add a Tool?
+1. On the [Site Administration](http://legumefederation.lis.ncgr.org/admin/) page, scroll down to RESOURCE MANAGER and click on **Tools**.
+2. Check that your Tool does not already exist. Click the ADD TOOL button.
+3. From the list of existing organizations, select the one that provides this Tool.
+4. Leave the Text field blank to label this Tool by its URL (*not* organization name as the label implies - to be corrected later). To override this, enter a different name.
+5. Enter the URL of the Tool.
+6. Optionally, enter a hint. This is typically a description of what the Tool does.
+7. Enter the input and output data types and the analysis type for this Tool. (Tool data types and analysis types live under the Resource Manager as well; both have only a Name field.)
+8. Finally, click SAVE.
 
 ### How do I add an Announcement?
 1. On the [Site Administration](http://legumefederation.lis.ncgr.org/admin/) page, scroll down to ANNOUNCEMENTS and click on **Announcements**.
