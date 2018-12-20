@@ -56,7 +56,7 @@ A Resource may contain multiple Species, and the Species view lists associated R
 
 ### Resource Manager app
 **resource_mgr/**
-- **admin.py**: The DataDownloadAdmin and TourAdmin classes tell Django CMS to hide the Species selector in their user interface.
+- **admin.py**: The DataDownloadAdmin, TourAdmin, and ToolAdmin classes tell Django CMS to hide the Species selector in their user interface.
 
 - **apps.py**: Defines verbose_name to display on the admin page as **Resource Manager** instead of **resource_mgr**.
 
@@ -67,6 +67,9 @@ A Resource may contain multiple Species, and the Species view lists associated R
   4. get_text() returns **text** if entered, otherwise it uses the Organization name.
   5. \_\_str\_\_() appends to get_text() the list of species abbreviations. This gives each Resource a unique identification string on the admin page.
   6. DataDownload and Tour are now subclasses of Resource. Their Species is set to None, and hidden in the user interface.
+  7. Tool is another subclass of Resource. It represents a URL where you can input data and perform an analysis that creates new data. Therefore, it includes an input data type, output data type, and analysis type. It is ordered first by analysis type, in order to group Tools by that field. Its Species is set to None, and hidden in the user interface.
+
+- **views.py**: For Tools, we send two objects to the template. tools_list is a simple list of Tools, but tools_graph_json (in progress) contains layout information for the Tools graph.
 
 - **templates/resource_mgr/**
   - **index.html**: For completeness, this just posts a message that there is no page that displays a list of all Resources, instead different types of Resources appear on different pages.
@@ -75,6 +78,8 @@ A Resource may contain multiple Species, and the Species view lists associated R
   - **organizations.html**: Shared template with an unordered list of Organizations.
   - **tours.html**: Standalone Tours page, not normally visible.
   - **tours-list.html**: Shared template with an unordered list of Tours.
+  - **tools.html**: Standalone Tools page, not normally visible.
+  - **tools-list.html**: Shared template with an unordered list of Tools organized by analysis type, and some tentative D3.js code that displays a graph whose nodes are input and output data types, and whose edges are the Tools (= analysis types). (**To do**: add labels!)
 
 ### Announcements app
 **announcements/**
@@ -143,3 +148,7 @@ For each plugin, **models.py** duplicates a query, and **cms_plugins.py** duplic
 ### Tours plugin
 **resources_cms_integration/**
 - **templates/resources_cms_integration/tours_plugin.html**: Uses the **tours-list** shared template from the Resource Manager app.
+
+### Tools plugin
+**resources_cms_integration/**
+- **templates/resources_cms_integration/tools_plugin.html**: Uses the **tools-list** shared template from the Resource Manager app.
