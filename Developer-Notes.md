@@ -3,37 +3,37 @@ These notes provide a general outline of how to build [Django](https://www.djang
 ## Building a Django app
 Our apps are loosely based on the **polls** app described in the [Django documentation](https://docs.djangoproject.com/en/1.11/). As all apps have different functionality, these notes will not dictate any actual code, but instead refer you to the relevant sections (&sect;) of the [PDF](https://media.readthedocs.org/pdf/django/1.11.x/django.pdf) that discuss the **polls** app.
 
-The following assumes that you have already set up a Django project and its database, and are in its directory (in our case, **~/legfed-django-site**). (If not, look earlier in Chapter 2.) Suppose you want to create a **tools** app. The important steps are:
+The following assumes that you have already set up a Django project and its database, and are in its directory (in our case, **~/legfed-django-site**). (If not, look earlier in Chapter 2.) Suppose you want to create a **widgets** app. The important steps are:
 
 1. Create the app (&sect;2.3.3)
 
-> env/bin/python manage.py startapp tools
+> env/bin/python manage.py startapp widgets
 
-This creates the **tools** subdirectory, including minimal skeletons of the files required for the app.
+This creates the **widgets** subdirectory, including minimal skeletons of the files required for the app.
 
-2. Create a view (&sect;2.3.4) by modifying tools/views.py, tools/urls.py, and legfedsite/urls.py
+2. Create a view (&sect;2.3.4) by modifying widgets/views.py, widgets/urls.py, and legfedsite/urls.py
 
-At this point, you should see the message text from tools/views.py at **\<your_URL\>/tools** .
+At this point, you should see the message text from widgets/views.py at **\<your_URL\>/widgets** .
 
-3. Create a model (&sect;2.4.2) in tools/models.py. For example, define a **Tool** class.
+3. Create a model (&sect;2.4.2) in widgets/models.py. For example, define a **Widget** class.
 
-4. Activate your model (&sect;2.4.3) by adding the **tools** app to the INSTALLED_APPS list in legfedsite/settings.py
+4. Activate your model (&sect;2.4.3) by adding the **widgets** app to the INSTALLED_APPS list in legfedsite/settings.py
 
 5. Since you changed the app's model, build and run its migrations.
-> env/bin/python manage.py makemigrations tools
+> env/bin/python manage.py makemigrations widgets
 <br>env/bin/python manage.py migrate
 
 This updates the model in your database.
 
-6. Register the app (&sect;2.4.5) in tools/admin.py
+6. Register the app (&sect;2.4.5) in widgets/admin.py
 
-Now you should be able to create instances of your model at **\<your_URL\>/admin**, under **Tools**.
+Now you should be able to create instances of your model at **\<your_URL\>/admin**, under **Widgets**.
 
 7. Create a template for your app's view,
-> mkdir -p tools/templates/tools
-<br>vi tools/templates/tools/index.html
+> mkdir -p widgets/templates/widgets
+<br>vi widgets/templates/widgets/index.html
 
-and add your [Django template code](https://docs.djangoproject.com/en/1.11/ref/templates/) there. This displays (as HTML) the objects passed by your index view, at **\<your_URL\>/tools** .
+and add your [Django template code](https://docs.djangoproject.com/en/1.11/ref/templates/) there. This displays (as HTML) the objects passed by your index view, at **\<your_URL\>/widgets** .
 
 ## Our apps
 
@@ -93,34 +93,34 @@ While it is possible to handle content management through apps, in practice thei
 Creating a plugin is similar to creating an app, in fact a plugin is a special kind of app. The following process is based on the [Django CMS integration](http://docs.django-cms.org/en/latest/introduction/integrating_applications.html) and [Plugin development](http://docs.django-cms.org/en/latest/introduction/plugins.html) tutorials, so read these first.
 
 1. Create the plugin
-> env/bin/python manage.py startapp tools_cms_integration
+> env/bin/python manage.py startapp widgets_cms_integration
 
-2. The next few steps add functionality to your plugin. First, modify tools_cms_integration/models.py to wrap your **Tool** model in a **ToolPluginModel**.
+2. The next few steps add functionality to your plugin. First, modify widgets_cms_integration/models.py to wrap your **Widget** model in a **WidgetPluginModel**.
 
 3. Next, create cms_plugins.py
-> vi tools_cms_integration/cms_plugins.py
+> vi widgets_cms_integration/cms_plugins.py
 
-and add the code to wrap your **ToolPluginModel** in a **ToolPluginPublisher**. This functions similarly to an app view, passing objects to a template for display.
+and add the code to wrap your **WidgetPluginModel** in a **WidgetPluginPublisher**. This functions similarly to an app view, passing objects to a template for display.
 
 4. Finally, create its template
-> mkdir -p tools_cms_integration/templates/tools_cms_integration
-<br>vi tools_cms_integration/templates/tools_cms_integration/tools_plugin.html
+> mkdir -p widgets_cms_integration/templates/widgets_cms_integration
+<br>vi widgets_cms_integration/templates/widgets_cms_integration/widgets_plugin.html
 
-As this is meant to display the same content as tools/templates/tools/index.html, its code should be similar but not identical. The app template includes content blocks that allow it to serve as a standalone page, while the plugin template is meant to be contained in a page. Later, we will describe how to share the common code without duplicating it.
+As this is meant to display the same content as widgets/templates/widgets/index.html, its code should be similar but not identical. The app template includes content blocks that allow it to serve as a standalone page, while the plugin template is meant to be contained in a page. Later, we will describe how to share the common code without duplicating it.
 
 5. Add your plugin to the INSTALLED_APPS list in legfedsite/settings.py
 
 6. Build and run its migrations
-> env/bin/python manage.py makemigrations tools_cms_integration
+> env/bin/python manage.py makemigrations widgets_cms_integration
 <br>env/bin/python manage.py migrate
 
-Now you should be able to drop your **Tools** template into the **TOOLS** page.
+Now you should be able to drop your **Widgets** template into the **WIDGETS** page.
 
 ### Placing common content in a shared template
-Earlier we mentioned that the plugin template code (tools_cms_integration/templates/tools_cms_integration/tools_plugin.html) will likely duplicate that in the app template code (tools/templates/tools/index.html), as they share the same content. To avoid duplication, we can move the common code into a separate template.
+Earlier we mentioned that the plugin template code (widgets_cms_integration/templates/widgets_cms_integration/widgets_plugin.html) will likely duplicate that in the app template code (widgets/templates/widgets/index.html), as they share the same content. To avoid duplication, we can move the common code into a separate template.
 
-Suppose the common code is an unordered list of **Tools**. We paste it into a new template (say tools/templates/tools/list.html), then replace it with the line
-> {% include 'tools/list.html' %}
+Suppose the common code is an unordered list of **Widgets**. We paste it into a new template (say widgets/templates/widgets/list.html), then replace it with the line
+> {% include 'widgets/list.html' %}
 
 in each of the original templates.
 
