@@ -41,6 +41,14 @@ The [Legume Federation](http://legumefederation.lis.ncgr.org) site displays stru
 6. Optionally, enter a hint (more information about the resource). For Tours, the hint should describe where to find the Tour on the site (like 'Scroll halfway down and click the Tour button').
 7. Finally, click SAVE.
 
+### How do I register GWAS metadata?
+1. Go to the [Register GWAS Data](https://www.legumefederation.org/en/resource_mgr/data/) form.
+2. Select a genus and species, then one of its available genomes.
+3. If necessary, edit the Origin text.
+4. Enter the URL of your GWAS data file. This must be a valid URL ending with a file name like *&lt;your trait&gt;*.gwas
+5. Enter your contact information (name and valid e-mail address).
+6. Finally, click Register.
+
 ### How do I add a Tool?
 1. On the [Site Administration](http://legumefederation.lis.ncgr.org/admin/) page, scroll down to RESOURCE MANAGER and click on **Tools**.
 2. Check that your Tool does not already exist. Click the ADD TOOL button.
