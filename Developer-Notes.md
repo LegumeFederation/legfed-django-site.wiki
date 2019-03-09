@@ -75,6 +75,7 @@ A Resource may contain multiple Species, and the Species view lists associated R
   - **index.html**: For completeness, this just posts a message that there is no page that displays a list of all Resources, instead different types of Resources appear on different pages.
   - **data.html**: Standalone Data Store page, not normally visible.
   - **data-downloads.html**: Shared template with an unordered list of Data Downloads.
+  - **gwas.html**: Standalone form for registering GWAS metadata. It uses regular HTML inputs and Ajax calls rather than the Django framework, and saves the metadata to files instead of to the project database. For now, only data.html includes it.
   - **organizations.html**: Shared template with an unordered list of Organizations.
   - **tours.html**: Standalone Tours page, not normally visible.
   - **tours-list.html**: Shared template with an unordered list of Tours.
