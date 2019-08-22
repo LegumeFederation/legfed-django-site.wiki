@@ -65,3 +65,19 @@ The [Legume Federation](http://legumefederation.lis.ncgr.org) site displays stru
 3. Enter the event's description (such as conference title), URL, and location.
 4. Enter its start and end dates.
 5. Finally, click SAVE.
+
+### How do I add a Gene Linkout?
+1. On the [Site Administration](http://legumefederation.lis.ncgr.org/admin/) page, scroll down to LINKOUT MANAGER and click on **Gene linkouts**.
+2. Check that your gene linkout does not already exist. Click the ADD GENE LINKOUT button.
+3. Enter the linkout's display name, the URL format (with field placeholders $1, $2, _etc_), and a regular expression (for the gene name) with enough captures to fill all the URL format's placeholders.
+4. Specify whether this is a true linkout (which requests stored links from the URL) or a pseudo-linkout (which creates them on the fly).
+5. Enter an example gene, to be used for automated testing.
+6. Finally, click SAVE.
+
+### How do I add a Genomic Region linkout?
+1. On the [Site Administration](http://legumefederation.lis.ncgr.org/admin/) page, scroll down to LINKOUT MANAGER and click on **Genomic region linkouts**.
+2. Check that your genomic region linkout does not already exist. Click the ADD GENOMIC REGION LINKOUT button.
+3. Enter the linkout's display name, the URL format (with field placeholders $1, $2, _etc_), and a regular expression (for the sequence name) with enough captures to fill all the URL format's placeholders.
+4. Specify whether this is a true linkout (which requests stored links from the URL) or a pseudo-linkout (which creates them on the fly).
+5. Enter an example sequence and its start and end positions, to be used for automated testing.
+6. Finally, click SAVE.
