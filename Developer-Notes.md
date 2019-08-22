@@ -80,7 +80,7 @@ A Resource may contain multiple Species, and the Species view lists associated R
   - **tours.html**: Standalone Tours page, not normally visible.
   - **tours-list.html**: Shared template with an unordered list of Tours.
   - **tools.html**: Standalone Tools page, not normally visible.
-  - **tools-list.html**: Shared template with an unordered list of Tools organized by analysis type, and some tentative D3.js code that displays a graph whose nodes are input and output data types, and whose edges are the Tools (= analysis types). (**To do**: add labels!)
+  - **tools-list.html**: Shared template with an unordered list of Tools organized by analysis type, and some tentative D3.js code that displays a graph whose nodes are input and output data types, and whose edges are the Tools (= analysis types). (**To do**: improve the layout.)
 
 ### Announcements app
 **announcements/**
@@ -92,6 +92,21 @@ A Resource may contain multiple Species, and the Species view lists associated R
   - **index.html**: Standalone Announcements page, not normally visible.
   - **list.html**: Shared template with an unordered list of upcoming Announcements and a link to the Past Meetings page. The text depends on each Announcement's date range, to avoid repeating a common date, month, or year.
   - **past.html**: Standalone Past Meetings page. Its format is similar to that of list.html, but in reverse order to display more recent meetings on top.
+
+### Linkout Manager app
+**linkout_mgr/**
+- **models.py**:
+  1. A **linkout** is essentially a URL that returns a list of relevant links. A **true linkout** returns links stored at another site, while a **pseudo-linkout** creates links on the fly.
+  2. The URL is created by using a regular expression to capture fields from a search string supplied by the end user, then inserting these into a URL format.
+  3. clean() throws a ValidationError unless the URL format and regular expression contain at least one field placeholder. **To do**: make sure that the regular expression captures enough fields to fill the URL format.
+  4. The base class is LinkoutService, its subclasses (so far) are GeneLinkout and GenomicRegionLinkout. A GeneLinkout takes the gene name as its search string, while a GenomicRegionLinkout takes a sequence (_e.g._ chromosome) name as its search string. It also requires the region's start and end positions (in bp).
+
+- **views.py**: The view calls the model's service.get_linkouts() to construct an aggregated list of links, and passes this to the template.
+
+- **templates/linkout_mgr/index.html**: Displays a list of links returned from the user's query for a gene or genomic region.
+
+### InterMine Manager app
+Under construction.
 
 ## Building a Django CMS plugin
 While it is possible to handle content management through apps, in practice their directory structure can make it tricky to link to the correct page. For example, we would like the **DATA STORE** page to display our **Data Downloads** view. However, the latter is part of the **Resource Manager** app, and expects to be displayed at **\<your_URL\>/resource_mgr/data** . As the page slug (the part following **\<your_URL\>/**) may not contain special characters like the forward slash, a better solution is to embed the content in a CMS plugin and add this to the **DATA STORE** page.
