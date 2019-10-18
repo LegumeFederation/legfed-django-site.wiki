@@ -81,3 +81,9 @@ The [Legume Federation](http://legumefederation.lis.ncgr.org) site displays stru
 4. Specify whether this is a true linkout (which requests stored links from the URL) or a pseudo-linkout (which creates them on the fly).
 5. Enter an example sequence and its start and end positions, to be used for automated testing.
 6. Finally, click SAVE.
+
+### How do I add an InterMine?
+1. On the [Site Administration](http://legumefederation.lis.ncgr.org/admin/) page, scroll down to INTERMINE MANAGER and click on **InterMines**.
+2. Check that your InterMine does not already exist. Click the ADD INTERMINE button.
+3. Enter the mine name and URL.
+4. Finally, click SAVE.
