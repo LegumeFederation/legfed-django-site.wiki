@@ -106,7 +106,22 @@ A Resource may contain multiple Species, and the Species view lists associated R
 - **templates/linkout_mgr/index.html**: Displays a list of links returned from the user's query for a gene or genomic region.
 
 ### InterMine Manager app
-Under construction.
+**intermine_mgr/**
+- **models.py**: [InterMine](http://intermine.org) is an open source biological data warehouse. Each mine has a name and URL.
+
+- **views.py**: There are three views.
+  1. index: Aggregates keyword search results from available InterMines, optionally filtered by facets (category, mine, organism). The code makes one pass to extract the facet information and result count (total_hits), then a second pass to sort the aggregated results by relevance score. Returns up to 100 results per page.
+    - category2identifiers: dictionary of expected result fields for each category.
+    - sequence_categories: categories expected to have a sequence length field (but currently do not!).
+  2. templates: Returns a list of available templates (predefined queries) for each mine.
+  3. template_constraints: Returns the list of constraints (query WHERE clauses) for the selected template, and the corresponding results.
+
+- **templates/intermine_mgr/index.html**: Displays the InterMine Search page and results, filterable by facet.
+- **templates/intermine_mgr/templates.html**: Displays the list of available templates for each mine.
+- **templates/intermine_mgr/template_constraints.html**: Posts the constraint form fields for the selected template, and displays the results.
+
+### Other code
+- **legfedsite/templatetags/filters.py**: Various useful custom filter definitions for extracting data passed to a Django template. ([Documentation](https://docs.djangoproject.com/en/1.11/howto/custom-template-tags/))
 
 ## Building a Django CMS plugin
 While it is possible to handle content management through apps, in practice their directory structure can make it tricky to link to the correct page. For example, we would like the **DATA STORE** page to display our **Data Downloads** view. However, the latter is part of the **Resource Manager** app, and expects to be displayed at **\<your_URL\>/resource_mgr/data** . As the page slug (the part following **\<your_URL\>/**) may not contain special characters like the forward slash, a better solution is to embed the content in a CMS plugin and add this to the **DATA STORE** page.
