@@ -101,9 +101,13 @@ A Resource may contain multiple Species, and the Species view lists associated R
   3. clean() throws a ValidationError unless the URL format and regular expression contain at least one field placeholder. **To do**: make sure that the regular expression captures enough fields to fill the URL format.
   4. The base class is LinkoutService, its subclasses (so far) are GeneLinkout and GenomicRegionLinkout. A GeneLinkout takes the gene name as its search string, while a GenomicRegionLinkout takes a sequence (_e.g._ chromosome) name as its search string. It also requires the region's start and end positions (in bp).
 
-- **views.py**: The view calls the model's service.get_linkouts() to construct an aggregated list of links, and passes this to the template.
+- **views.py**:  There are three views.
+  1. index: This view calls the model's service.get_linkouts() to construct an aggregated list of links, and passes this to the template.
+  2. service: Web service view that returns aggregated linkouts in the same JSON format as the true linkouts, accessible by AJAX.
+  3. test: Performs automated testing of registered linkout services.
 
 - **templates/linkout_mgr/index.html**: Displays a list of links returned from the user's query for a gene or genomic region.
+- **templates/linkout_mgr/test.html**: Test page for linkout services.
 
 ### InterMine Manager app
 **intermine_mgr/**
