@@ -119,11 +119,11 @@ A Resource may contain multiple Species, and the Species view lists associated R
     - sequence_categories: categories expected to have a sequence length field (but currently do not!).
     - value_list_paths: categories that require a menu of existing values (as opposed to arbitrary text input) in a template constraint.
     - value_list_name_paths: organism name can be Any as well.
-  2. templates: Returns a list of available templates (predefined queries) for each mine. The user may now login to access user-based templates and lists.
+  2. templates: Returns a list of available templates (predefined queries) for each mine.
   3. template_constraints: Returns the list of constraints (query WHERE clauses) for the selected template, and the corresponding results.
 
 - **templates/intermine_mgr/index.html**: Displays the InterMine Search page and results, filterable by facet.
-- **templates/intermine_mgr/templates.html**: Displays the list of available templates for each mine.
+- **templates/intermine_mgr/templates.html**: Displays the list of available templates for each mine. The user may now login to access user-based templates and lists.
 - **templates/intermine_mgr/template_constraints.html**: Posts the constraint form fields for the selected template, and displays the results.
 
 ### Other code
