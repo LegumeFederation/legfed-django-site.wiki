@@ -117,7 +117,9 @@ A Resource may contain multiple Species, and the Species view lists associated R
   1. index: Aggregates keyword search results from available InterMines, optionally filtered by facets (category, mine, organism). The code makes one pass to extract the facet information and result count (total_hits), then a second pass to sort the aggregated results by relevance score. Returns up to 100 results per page.
     - category2identifiers: dictionary of expected result fields for each category.
     - sequence_categories: categories expected to have a sequence length field (but currently do not!).
-  2. templates: Returns a list of available templates (predefined queries) for each mine.
+    - value_list_paths: categories that require a menu of existing values (as opposed to arbitrary text input) in a template constraint.
+    - value_list_name_paths: organism name can be Any as well.
+  2. templates: Returns a list of available templates (predefined queries) for each mine. The user may now login to access user-based templates and lists.
   3. template_constraints: Returns the list of constraints (query WHERE clauses) for the selected template, and the corresponding results.
 
 - **templates/intermine_mgr/index.html**: Displays the InterMine Search page and results, filterable by facet.
